@@ -31,8 +31,9 @@
     c.clearRect(0, 0, W, H);
     const st = states(day), q = WORKSHOPS.map(w => P(...w.at));
     // halftone: cell size follows a soft pattern that drifts slowly, so the outline stays sharp; it is texture, not data
-    const T = time * .9, n = (x, y) => { x -= T * .35; return Math.sin(x * 2.1 + T * .5) * Math.sin(y * 2.7 - T * .4) + .6 * Math.sin((x + y) * 3.4 + T * .7) + .4 * Math.sin(x * 5.3 - y * 4.1 - T * .6); };   // the darker areas drift visibly across the country: decoration, not data
-    DOTS.forEach(([x, y, e]) => { const p = P(x, y), v = Math.max(0, Math.min(1, .5 + n(x, y) * .48)), rad = (.95 + v * v * 3.25) * (W / 1000) * p[2]; c.beginPath(); c.arc(p[0], p[1], rad, 0, 7); c.fillStyle = BLUE; c.fill(); });
+    // light on water: thin wavy ridges where several waves meet; they travel and change shape all the time, so it reads as texture, not data
+    const T = time, n = (x, y) => { const w = Math.sin(x * 11 + y * 3 + T * 1.3) + Math.sin(x * 4 - y * 12 - T * 1.1) + .9 * Math.sin((x + y) * 8.5 + T * 1.7) + .6 * Math.sin((x - y) * 6 - T * .8), u = Math.sin(x * 2.2 - T * .5) * .5 + .5; return Math.exp(-w * w * 2.2) * (.55 + .45 * u); };
+    DOTS.forEach(([x, y, e]) => { const p = P(x, y), v = n(x, y), rad = (1.15 + v * 2.4) * (W / 1000) * p[2]; c.beginPath(); c.arc(p[0], p[1], rad, 0, 7); c.fillStyle = BLUE; c.fill(); });
     // lime arcs that leave one city and travel to the next, with their shadow on the ground
     const arc = (a, b, s, up) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s - (up ? Math.sin(Math.PI * s) * L * .34 : 0)]; };
     const done = []; for (let i = 0; i + 1 < q.length; i++) if (st[i] === 'done' && st[i + 1] !== 'later') done.push(i);
