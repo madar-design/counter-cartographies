@@ -31,9 +31,9 @@
     c.clearRect(0, 0, W, H);
     const st = states(day), q = WORKSHOPS.map(w => P(...w.at));
     // halftone: cell size follows a soft pattern that drifts slowly, so the outline stays sharp; it is texture, not data
-    // every cell has the same size; the tone changes in soft waves, and a thin lime scan line sweeps the country from west to east
+    // every cell has the same size; only the tone changes, from light blue to desert blue, in soft waves that travel across the country
     const T = time, n = (x, y) => .5 + .5 * (.55 * Math.sin(x * 2.3 - T * .9 + Math.sin(y * 1.7 + T * .4)) + .45 * Math.sin(y * 2.9 + x * .8 + T * .7));
-    DOTS.forEach(([x, y, e]) => { const p = P(x, y), v = n(x, y), d = x - (((T * .32) % 1) * 4.6 - 2.1), sc = Math.exp(-d * d * 900), rad = (2.5 + sc * .8) * (W / 1000) * p[2]; c.beginPath(); c.arc(p[0], p[1], rad, 0, 7); t2 = Math.min(1, v + sc), c.fillStyle = sc > .5 ? LIME : `rgb(${136 - 102 * t2},${152 - 98 * t2},${168 - 92 * t2})`; c.fill(); });
+    DOTS.forEach(([x, y]) => { const p = P(x, y), v = n(x, y), rad = 2.5 * (W / 1000) * p[2]; c.beginPath(); c.arc(p[0], p[1], rad, 0, 7); c.fillStyle = `rgb(${136 - 102 * v},${152 - 98 * v},${168 - 92 * v})`; c.fill(); });
     // lime arcs that leave one city and travel to the next, with their shadow on the ground
     const arc = (a, b, s, up) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s - (up ? Math.sin(Math.PI * s) * L * .34 : 0)]; };
     const done = []; for (let i = 0; i + 1 < q.length; i++) if (st[i] === 'done' && st[i + 1] !== 'later') done.push(i);
