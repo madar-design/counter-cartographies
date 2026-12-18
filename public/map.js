@@ -37,6 +37,7 @@
     // lime arcs that leave one city and travel to the next, with their shadow on the ground
     const arc = (a, b, s, up) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s - (up ? Math.sin(Math.PI * s) * L * .34 : 0)]; };
     const done = []; for (let i = 0; i + 1 < q.length; i++) if (st[i] === 'done' && st[i + 1] !== 'later') done.push(i);
+    if (!done.length) for (let i = 0; i + 1 < q.length; i++) done.push(i);   // before any workshop: decorative links that travel from city to city, then start again
     const each = 1.4, cycle = done.length * each + 3.2, t = time % cycle, fade = Math.min(1, Math.max(0, (cycle - t) / .8));
     for (let i = 0; i + 1 < q.length; i++) {
       const n = done.indexOf(i), s1 = n < 0 ? 1 : ease(Math.min(1, Math.max(0, (t - n * each) / each))); if (s1 <= 0) continue;
