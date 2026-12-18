@@ -3,25 +3,34 @@
 Static website for **Counter-Cartographies**, a project by Madar, supported by the IKEA Foundation.
 
 - **Release 1** (before 23 Dec 2026): a single open call page.
-- **Release 2** (end of April 2027): an interactive 3D map of designers, built with Three.js.
+- **Release 2** (from spring 2027): an archive of personal cartographies, organised by city, built with the workshop material.
 
-Built with [Vite](https://vite.dev) and plain JavaScript. Hosted on GitHub Pages.
+Built with [Vite](https://vite.dev) and plain HTML, CSS and JavaScript. Hosted on GitHub Pages.
 
 > This repository is public. Do not commit real applicant data, personal data or anything confidential.
 
 ## Structure
 
 ```
-index.html                    Page markup: hero, about, map preview, footer
-src/main.js                   Entry point: loads styles, wires links, lazy-loads the preview
-src/preview.js                Three.js placeholder animation for the map preview
-src/config.js                 Constants: FORM_URL, CONTACT_EMAIL, PROJECT_NAME
-styles/tokens.css             Design tokens: colours, font, type scale, spacing, grid
-styles/main.css               Layout and components
-public/                       Copied as-is to the site root (favicon)
+index.html                    The open call page: markup, styles and the small script that starts the map
+public/map.js                 The decorative map of Switzerland with the workshop cities (copied as-is)
+public/favicon.svg            Favicon
+madar.png, ikea.png           Logos in the footer
 .github/workflows/deploy.yml  Builds and deploys to GitHub Pages on every push to main
 vite.config.js                Vite settings, including the base path
 ```
+
+The map shows no data. It only shows where the workshops take place: a city turns lime once its workshop is over, and the first upcoming one is marked "Soon" only when every workshop before it has a confirmed date.
+
+## Change the workshop cities and dates
+
+Edit the `WORKSHOPS` list at the top of `public/map.js`. Leave `label`, `from` and `to` empty until a date is confirmed. Dates are written `YYYY-MM-DD`, for example:
+
+```js
+{ city: 'Bern', label: '22 Apr', from: '2027-04-22', to: '2027-04-22', ... }
+```
+
+Commit and push to `main`; the site redeploys automatically.
 
 ## Run locally
 
@@ -41,16 +50,6 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site 
 One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 The site is then live at `https://<user-or-org>.github.io/counter-cartographies/`.
-
-## Change the application form link
-
-Edit `FORM_URL` in `src/config.js`:
-
-```js
-export const FORM_URL = 'https://forms.gle/your-form-id';
-```
-
-Commit and push to `main`; the site redeploys automatically. Every element with `data-apply-link` uses this value. The footer contact address is `CONTACT_EMAIL` in the same file.
 
 ## Switch to the custom domain
 
@@ -75,18 +74,9 @@ When the subdomain of madardesign.com is decided (for example `name.madardesign.
 
 If the repository is transferred to a Madar account, the default URL changes to `https://<madar-org>.github.io/counter-cartographies/`; the base path stays the same until the custom domain is set.
 
-## Edit the visual system
+## Visual system
 
-All colours and the font are placeholder values in `styles/tokens.css`. Change the hex values / font name there.
-
-- **Beige** (`--color-beige`): light background.
-- **Desert blue** (`--color-desert-blue`): dark background and body text.
-- **Lime** (`--color-lime`): Madar accent. Use **only on desert blue**, never on beige.
-- **Ink** (`--color-ink`): near-black, only for titles, bold text and small details. Never as a background.
-
-To load a web font, add its `@font-face` (or `<link>`) and put its name first in `--font-family`.
-
-The map preview reads `--color-lime` and `--color-beige` at load, so it follows the palette.
+Colours and fonts are set at the top of the `<style>` block in `index.html`: sand `#ECE6DA`, desert blue `#34495E`, lime `#C8F03C`, Host Grotesk and IBM Plex Mono. Lime is used for buttons and finished workshops.
 
 ## Accessibility
 
@@ -94,7 +84,3 @@ The map preview reads `--color-lime` and `--color-beige` at load, so it follows 
 - Colour pairs chosen for contrast; re-check contrast after changing token values (e.g. with the WebAIM contrast checker).
 - `prefers-reduced-motion: reduce` stops the map animation (a still frame is shown) and disables CSS transitions.
 - The animation also pauses when the canvas is off screen.
-
-## Release 2: the 3D map
-
-`src/preview.js` is self-contained and loaded on demand from `src/main.js` (Three.js ships in its own chunk). To build the real map, replace or extend `initPreview(canvas)` in that file, or add new modules under `src/` and import them from it. Designer data must not be committed if it is personal or confidential.
