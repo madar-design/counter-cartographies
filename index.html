@@ -42,10 +42,10 @@
   html{overflow-x:clip}
   .hero{position:relative}
   .hero .wrap{position:relative;height:clamp(560px,49.7vw,715px)}
-  .hero h1{position:relative;z-index:1;padding-top:clamp(32px,3.9vw,56px);font-size:clamp(52px,7.78vw,112px);line-height:.964;letter-spacing:-.036em;font-weight:300}
-  .hero h1 b{font-weight:700;display:block}
+  .hero h1{position:relative;z-index:1;padding-top:clamp(32px,3.9vw,56px);font-size:clamp(49px,7.33vw,105.5px);line-height:.98;letter-spacing:-.02em;font-weight:300}
+  .hero h1 b{font-weight:700;display:block;letter-spacing:-.008em}
   .hero h1 .neck{display:inline-block;width:.68em;height:.18em;vertical-align:.24em;margin-left:.12em}
-  .hero .sub{position:relative;z-index:1;margin-top:clamp(12px,1.4vw,20px);font-weight:700;font-size:clamp(40px,6.25vw,90px);line-height:.89;letter-spacing:-.044em;max-width:7.6em}
+  .hero .sub{position:relative;z-index:1;margin-top:clamp(12px,1.4vw,20px);font-weight:700;font-size:clamp(37px,5.76vw,83px);line-height:.93;letter-spacing:-.01em;max-width:8.2em}
   .hero canvas{position:absolute;z-index:2;pointer-events:none;left:35%;top:clamp(20px,3vw,44px);width:65%;aspect-ratio:1000/620}
   .hero .side{position:absolute;z-index:3;pointer-events:none;right:clamp(20px,4.45vw,64px);bottom:clamp(20px,2.8vw,40px);display:flex;flex-direction:column;align-items:flex-end;gap:14px}
   .dates{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);list-style:none}
@@ -165,8 +165,10 @@
     sp[0].setAttribute('d', d); sp[1].setAttribute('d', n); spine.setAttribute('height', steps.offsetHeight); spine.style.height = steps.offsetHeight + 'px';
   }
   drawSpine(); new ResizeObserver(drawSpine).observe(steps); document.fonts && document.fonts.ready.then(drawSpine);
-  const list = document.getElementById('dates'), word = { done: 'done', next: 'soon', later: 'date to be confirmed' };
-  const fill = () => { const st = CCMap.states(day); list.innerHTML = CCMap.WORKSHOPS.map((w, i) => `<li class="${st[i]}"><i aria-hidden="true"></i><span><b>${w.city}</b> ${w.label || ''}</span><span style="position:absolute;clip-path:inset(50%)">, ${word[st[i]]}</span></li>`).join(''); };
+  const list = document.getElementById('dates'), word = { done: ', done', next: ', soon', later: '' };
+  // screen readers: the year when the date is known, otherwise "date to be confirmed"
+  const note = (w, s) => (w.to ? ' ' + w.to.slice(0, 4) : ', date to be confirmed') + word[s];
+  const fill = () => { const st = CCMap.states(day); list.innerHTML = CCMap.WORKSHOPS.map((w, i) => `<li class="${st[i]}"><i aria-hidden="true"></i><span><b>${w.city}</b> ${w.label || ''}</span><span style="position:absolute;clip-path:inset(50%)">${note(w, st[i])}</span></li>`).join(''); };
   const day = new Date().toISOString().slice(0, 10);
   window.__map = CCMap.mount(document.getElementById('map'), () => day); fill();
 }
