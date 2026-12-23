@@ -13,7 +13,12 @@ Built with [Vite](https://vite.dev) and plain HTML, CSS and JavaScript. Hosted o
 
 ```
 index.html                    The open call page: markup, styles and the small script that starts the map
-public/map.js                 The decorative map of Switzerland with the workshop cities (copied as-is)
+content/site.json             The texts, dates and links of the page
+content/workshops.json        The workshop cities and dates
+content-plugin.js             Writes the content into index.html at build time
+.pages.yml                    The fields shown in Pages CMS
+EDITING.md                    Short guide for editors
+public/map.js                 The decorative map of Switzerland and the position of each city (copied as-is)
 public/favicon.svg            Favicon
 madar.png, ikea.png           Logos in the footer
 .github/workflows/deploy.yml  Builds and deploys to GitHub Pages on every push to main
@@ -22,15 +27,11 @@ vite.config.js                Vite settings, including the base path
 
 The map shows no data. It only shows where the workshops take place: a city turns lime once its workshop is over, and the first upcoming one is marked "Soon" only when every workshop before it has a confirmed date.
 
-## Change the workshop cities and dates
+## Change the content
 
-Edit the `WORKSHOPS` list at the top of `public/map.js`. Leave `label`, `from` and `to` empty until a date is confirmed. Dates are written `YYYY-MM-DD`, for example:
+Editors use [Pages CMS](https://app.pagescms.org), see `EDITING.md`. Each save is a commit to `main`, so the site redeploys automatically. You can also edit the files in `content/` directly.
 
-```js
-{ city: 'Bern', label: '22 Apr', from: '2027-04-22', to: '2027-04-22', ... }
-```
-
-Commit and push to `main`; the site redeploys automatically.
+Leave workshop dates empty until they are confirmed. Dates are written `YYYY-MM-DD`; the map writes the label ("5–8 July") from them. To offer a new city, add its position to `PLACES` in `public/map.js` and its name to the city list in `.pages.yml`.
 
 ## Run locally
 

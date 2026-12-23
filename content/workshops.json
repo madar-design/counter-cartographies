@@ -1,0 +1,11 @@
+{
+  "workshops": [
+    { "city": "Genève", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "Bern", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "Basel", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "Zürich", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "St. Gallen", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "Luzern", "from": "", "to": "", "label": "", "summer_school": false },
+    { "city": "Mendrisio", "from": "2027-07-05", "to": "2027-07-08", "label": "", "summer_school": true }
+  ]
+}

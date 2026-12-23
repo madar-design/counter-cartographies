@@ -1,0 +1,103 @@
+# What can be edited in Pages CMS (https://app.pagescms.org). Layout, colours, logos and the map drawing stay in the code.
+# Commits by invited editors are signed by the Pages CMS app, so their email does not appear in this public repository.
+content:
+  - name: site
+    label: Page texts
+    type: file
+    path: content/site.json
+    operations: false
+    fields:
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - { name: title_first, label: "Hero title, first line", type: string, required: true, options: { maxlength: 16 } }
+          - { name: title_second, label: "Hero title, second line", type: string, required: true, options: { maxlength: 18 } }
+          - { name: subtitle, label: Subtitle, type: string, options: { maxlength: 60 } }
+          - { name: button, label: Button text, type: string, description: "Shown when there is a form link.", options: { maxlength: 40 } }
+          - { name: note, label: Small text under the button, type: string, options: { maxlength: 80 } }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: heading, label: Small heading, type: string, options: { maxlength: 50 } }
+          - { name: text, label: About text, type: text, options: { maxlength: 400 } }
+          - { name: topics_heading, label: Topics heading, type: string, options: { maxlength: 50 } }
+          - { name: topics, label: Topics, type: string, list: { max: 8 }, options: { maxlength: 50 } }
+      - name: steps
+        label: How it works
+        type: object
+        fields:
+          - { name: heading, label: Small heading, type: string, options: { maxlength: 50 } }
+          - name: items
+            label: Steps
+            type: object
+            list:
+              min: 1
+              max: 8
+              collapsible: { collapsed: true, summary: "{index}. {name}" }
+            fields:
+              - { name: name, label: Step name, type: string, required: true, options: { maxlength: 40 } }
+              - { name: when, label: When, type: string, description: "For example: Feb – May 2027", options: { maxlength: 40 } }
+              - { name: title, label: Title, type: string, options: { maxlength: 80 } }
+              - { name: text, label: Text, type: text, options: { maxlength: 500 } }
+      - name: apply
+        label: Apply
+        type: object
+        fields:
+          - { name: heading, label: Small heading, type: string, options: { maxlength: 50 } }
+          - { name: text, label: Who can apply, type: text, options: { maxlength: 400 } }
+          - { name: benefits_heading, label: Benefits heading, type: string, options: { maxlength: 50 } }
+          - { name: benefits, label: What participants take away, type: string, list: { max: 8 }, options: { maxlength: 120 } }
+          - name: form_link
+            label: Application form link
+            type: string
+            description: "Leave empty until applications open. When you add the link, the Apply buttons turn on and become lime."
+            pattern: { regex: '^(https://\S+)?$', message: "The link must start with https://" }
+          - { name: button, label: Apply button text, type: string, description: "Shown when there is a form link.", options: { maxlength: 40 } }
+          - { name: before_opening, label: Text before applications open, type: string, description: "Shown on the buttons when there is no form link.", options: { maxlength: 60 } }
+          - { name: deadline, label: Deadline, type: string, description: "The whole sentence, for example: Deadline to be confirmed", options: { maxlength: 80 } }
+      - name: links
+        label: Links at the bottom
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram link
+            type: string
+            pattern: { regex: '^(https://\S+)?$', message: "The link must start with https://" }
+          - name: email
+            label: Contact email
+            type: string
+            description: "This address is public."
+            pattern: { regex: '^([^\s@?&]+@[^\s@?&]+\.[^\s@?&]+)?$', message: "Write one email address" }
+      - name: search
+        label: Google and browser tab
+        type: object
+        fields:
+          - { name: title, label: Page title, type: string, options: { maxlength: 70 } }
+          - { name: description, label: Description in search results, type: text, options: { maxlength: 220 } }
+
+  - name: workshops
+    label: Workshops on the map
+    type: file
+    path: content/workshops.json
+    operations: false
+    fields:
+      - name: workshops
+        label: Workshops
+        type: object
+        description: "Keep them in the order they take place. Leave the dates empty until they are confirmed."
+        list:
+          max: 12
+          collapsible: { collapsed: true, summary: "{index}. {city}" }
+        fields:
+          - name: city
+            label: City
+            type: select
+            required: true
+            options:
+              values: [Basel, Bern, Biel/Bienne, Chur, Fribourg, Genève, Lausanne, Lugano, Luzern, Mendrisio, Neuchâtel, Sion, St. Gallen, Winterthur, Zürich]
+          - { name: from, label: First day, type: date, default: "" }
+          - { name: to, label: Last day, type: date, default: "", description: "For a one-day workshop, leave it empty." }
+          - { name: label, label: Different date text (optional), type: string, description: "Leave it empty: the map writes the date for you, for example 5–8 July.", options: { maxlength: 18 } }
+          - { name: summer_school, label: This is the summer school, type: boolean, default: false }

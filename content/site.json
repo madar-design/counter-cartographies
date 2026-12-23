@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "title_first": "Counter",
+    "title_second": "Cartographies",
+    "subtitle": "For future design practitioners",
+    "button": "Apply to the open call →",
+    "note": "Personal cartographies open in spring 2027"
+  },
+  "about": {
+    "heading": "About the programme",
+    "text": "A programme for emergent design practitioners in Switzerland that maps the ecosystem around their practice and turns it into a roadmap for the future they want to build.",
+    "topics_heading": "Topics",
+    "topics": [
+      "Design & Technology",
+      "Sustainability & Circularity",
+      "Design for Social Impact"
+    ]
+  },
+  "steps": {
+    "heading": "How it works",
+    "items": [
+      {
+        "name": "Open call",
+        "when": "From January 2027",
+        "title": "Tell us where you stand",
+        "text": "The application is a first map of your practice: what you make, who you work with, what is missing. Every answer helps draw a shared picture of design in Switzerland."
+      },
+      {
+        "name": "Information sessions",
+        "when": "Feb – May 2027",
+        "title": "Meet us across Switzerland",
+        "text": "Madar travels across Switzerland with partner schools and institutions to present the programme, meet practitioners and start mapping together."
+      },
+      {
+        "name": "Summer school",
+        "when": "5 – 8 July 2027",
+        "title": "Four days of mapping and mentoring",
+        "text": "15–20 selected participants work with mentors to chart the Swiss design ecosystem, explore sustainable production, learn the business side, from funding to contracts and IP, and turn their map into a roadmap for their own practice."
+      },
+      {
+        "name": "Symposium & Toolkit",
+        "when": "Sep 2027 – Feb 2028",
+        "title": "Take your map public",
+        "text": "The maps meet Swiss companies, manufacturers and institutions in a public programme of talks and roundtables, then become an open-source toolkit for anyone starting out."
+      }
+    ]
+  },
+  "apply": {
+    "heading": "Who can apply",
+    "text": "Recent graduates and practitioners starting out in Switzerland, in furniture, lighting, product, scenography and textile design.",
+    "benefits_heading": "What you take away",
+    "benefits": [
+      "Mentorship and hands-on training",
+      "Direct contact with Swiss companies and manufacturers",
+      "A clear profile and a roadmap for your practice"
+    ],
+    "form_link": "",
+    "button": "Apply to the open call →",
+    "before_opening": "Applications open in January 2027",
+    "deadline": "Deadline to be confirmed"
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/madar_design/",
+    "email": ""
+  },
+  "search": {
+    "title": "Counter–Cartographies · Open call",
+    "description": "Counter-Cartographies for future design practitioners: an open call by Madar, supported by the IKEA Foundation, with workshops across Switzerland and a summer school in Mendrisio, 5–8 July 2027."
+  }
+}
