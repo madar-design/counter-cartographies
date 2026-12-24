@@ -17,7 +17,6 @@
   a{color:inherit}
   .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;max-width:100%;padding:6px 26px;border-radius:26px;background:var(--lime);color:var(--blue);border:1.5px solid var(--blue);font:600 18px/1 "Host Grotesk",sans-serif;text-decoration:none;cursor:pointer}
   .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .btn.off{background:none}   /* applications closed: no lime until there is a form link */
   .rule{height:2px;background:var(--ink)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -37,7 +36,7 @@
 </style>
 <header id="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Counter–Cartographies"><svg viewBox="0 0 46 13" aria-hidden="true"><path fill="currentColor" d="M39.9473 0C43.29 0 46 2.70996 46 6.05273C45.9999 9.39546 43.29 12.1055 39.9473 12.1055C38.8259 12.1054 37.7765 11.7991 36.876 11.2676C32.7902 8.91495 28.0532 7.56544 23 7.56543C17.9465 7.56546 13.209 8.91466 9.12305 11.2676C8.22273 11.7988 7.17378 12.1054 6.05273 12.1055C2.70999 12.1055 5.56663e-05 9.39546 0 6.05273C0 2.70996 2.70996 0 6.05273 0C7.17113 5.39386e-05 8.21829 0.304073 9.11719 0.833008C13.2046 3.18821 17.9438 4.53903 23 4.53906C28.0558 4.53905 32.7946 3.18792 36.8818 0.833008C37.7809 0.303831 38.8286 1.86292e-05 39.9473 0Z"/></svg><span>Counter–<b>Cartographies</b></span></a>
-  <nav><a class="hide" href="#about">About</a><a class="hide" href="#open-call">Open call</a><a class="btn{{^apply.form_link}} off{{/apply.form_link}}" href="#apply">Apply →</a></nav>
+  <nav><a class="hide" href="#about">About</a><a class="hide" href="#open-call">Open call</a><a class="btn" href="#apply">Apply →</a></nav>
 </div><div class="wrap ruled"><div class="rule"></div></div></header>
 
 <style>
@@ -72,7 +71,7 @@
   {{#hero.subtitle}}<p class="sub">{{hero.subtitle}}</p>{{/hero.subtitle}}
   <canvas id="map" role="img" aria-label="{{map.alt}}"></canvas>
   <ul class="dates" id="dates" aria-label="Workshops"></ul>
-  <div class="side">{{#apply.form_link}}{{#hero.button}}<a class="btn" href="#apply">{{hero.button}}</a>{{/hero.button}}{{/apply.form_link}}{{^apply.form_link}}{{#apply.before_opening}}<a class="btn off" href="#apply">{{apply.before_opening}}</a>{{/apply.before_opening}}{{/apply.form_link}}{{#hero.note}}<span class="mono cap">{{hero.note}}</span>{{/hero.note}}</div>
+  <div class="side">{{#apply.form_link}}{{#hero.button}}<a class="btn" href="#apply">{{hero.button}}</a>{{/hero.button}}{{/apply.form_link}}{{^apply.form_link}}{{#apply.before_opening}}<a class="btn" href="#apply">{{apply.before_opening}}</a>{{/apply.before_opening}}{{/apply.form_link}}{{#hero.note}}<span class="mono cap">{{hero.note}}</span>{{/hero.note}}</div>
 </div></section>
 
 <style>
@@ -126,7 +125,7 @@
   {{#apply.text}}<p class="big">{{apply.text}}</p>{{/apply.text}}
   {{#apply.benefits.length}}<div class="take">{{#apply.benefits_heading}}<span class="mono">{{apply.benefits_heading}}</span>{{/apply.benefits_heading}}
   <ul class="takeaway">{{#apply.benefits}}<li>→&nbsp; {{.}}</li>{{/apply.benefits}}</ul></div>{{/apply.benefits.length}}
-  <div class="apply">{{#apply.form_link}}<a class="btn" href="{{apply.form_link}}" target="_blank" rel="noopener">{{apply.button}}</a>{{/apply.form_link}}{{^apply.form_link}}{{#apply.before_opening}}<span class="btn off soon">{{apply.before_opening}}</span>{{/apply.before_opening}}{{/apply.form_link}}{{#apply.deadline}}<span class="mono">{{apply.deadline}}</span>{{/apply.deadline}}</div>
+  <div class="apply">{{#apply.form_link}}<a class="btn" href="{{apply.form_link}}" target="_blank" rel="noopener">{{apply.button}}</a>{{/apply.form_link}}{{^apply.form_link}}{{#apply.before_opening}}<span class="btn soon">{{apply.before_opening}}</span>{{/apply.before_opening}}{{/apply.form_link}}{{#apply.deadline}}<span class="mono">{{apply.deadline}}</span>{{/apply.deadline}}</div>
 </div></section>
 
 <style>

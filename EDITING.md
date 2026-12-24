@@ -23,7 +23,7 @@ Keep the workshops in the order they take place. Leave the dates empty until the
 The dates in "How it works" are normal text: if a date is there too, change it in **Page texts**.
 
 ## Open the applications
-In **Page texts → Apply**, paste the link of the form in **Application form link** and update the **Deadline**. The Apply buttons turn lime by themselves. To close the applications, delete the link and change **Text before applications open**.
+In **Page texts → Apply**, paste the link of the form in **Application form link** and update the **Deadline**. The Apply buttons then open the form by themselves. To close the applications, delete the link and change **Text before applications open**.
 
 ## Good to know
 - Everything you save is public. Never write personal data of applicants here.

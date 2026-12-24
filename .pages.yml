@@ -52,7 +52,7 @@ content:
           - name: form_link
             label: Application form link
             type: string
-            description: "Leave empty until applications open. When you add the link, the Apply buttons turn on and become lime."
+            description: "Leave empty until applications open. When you add the link, the Apply buttons open the form."
             pattern: { regex: '^(https://\S+)?$', message: "The link must start with https://" }
           - { name: button, label: Apply button text, type: string, description: "Shown when there is a form link.", options: { maxlength: 40 } }
           - { name: before_opening, label: Text before applications open, type: string, description: "Shown on the buttons when there is no form link.", options: { maxlength: 60 } }
